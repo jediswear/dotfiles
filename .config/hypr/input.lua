@@ -1,4 +1,4 @@
-local machine = require("hypr.overrides.machine")
+local machine = require("hypr.machine")
 
 hl.config({
   input = {
