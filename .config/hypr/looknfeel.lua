@@ -89,8 +89,8 @@ hl.layer_rule({ match = { namespace = "notifications" }, blur = true, ignore_alp
 -- omarchy menu blur (ignore_alpha > scrim-alpha so only the card is blurred)
 hl.layer_rule({ match = { namespace = "omarchy-menu" }, blur = true, ignore_alpha = 0.6 })
 
--- omarchy bar blur
-hl.layer_rule({ match = { namespace = "omarchy-bar" }, blur = true })
+-- The bar surface spans the screen; skip its transparent area when blurring.
+hl.layer_rule({ match = { namespace = "omarchy-bar" }, blur = true, ignore_alpha = 0.3 })
 
 -- disable rounding for all windows
 o.window(".*", { rounding = 0 })
