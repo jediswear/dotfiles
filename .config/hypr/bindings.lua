@@ -30,6 +30,7 @@
 
 o.bind("SUPER + SHIFT + ALT + SPACE", "Omarchy menu", "omarchy-menu toggle")
 
+hl.unbind("ALT + SPACE")
 o.bind("ALT + SPACE", "ChatGPT", "~/toggle-chatgpt.sh")
 
 -- Replace default swap window up/down
