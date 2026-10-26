@@ -82,5 +82,3 @@ hl.config({
 
 -- Swipe between workspaces with three fingers, like macOS Spaces
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
-
-o.exec_on_start("hyprctl setcursor aero 24")
