@@ -65,7 +65,11 @@
       ],
       "right": [
         {
-          "id": "omarchy.tray"
+          "hidden": [],
+          "id": "omarchy.tray",
+          "pinned": [
+            "toolbox"
+          ]
         },
         {
           "id": "omarchy.keyboard-layout"
@@ -78,6 +82,9 @@
         },
         {
           "id": "omarchy.network"
+        },
+        {
+          "id": "omarchy.mv7plus"
         },
         {
           "id": "omarchy.audio"
@@ -112,6 +119,9 @@
   "plugins": [
     {
       "id": "custom.lock"
+    },
+    {
+      "id": "io.voxtype.settings"
     }
   ],
   "version": 1
