@@ -22,11 +22,12 @@ require("default.hypr.omarchy")
 require("hypr.monitors")
 require("hypr.input")
 require("hypr.bindings")
-require("hypr.looknfeel")
 require("hypr.autostart")
 
 -- Toggle config flags dynamically.
 require("default.hypr.toggles")
+
+require("hypr.looknfeel")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
