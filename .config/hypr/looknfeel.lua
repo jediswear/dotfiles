@@ -101,3 +101,8 @@ o.window({ float = true }, { rounding = 8, border_size = 1 })
 -- Slide workspaces into place after a swipe instead of snapping
 -- speed is in 100ms units: higher is slower
 hl.animation({ leaf = "workspaces", enabled = true, speed = 6, bezier = "easeOutQuint", style = "slide" })
+
+-- Opt another application in to Omarchy's standard transparency.
+-- Find its class with: hyprctl clients
+-- o.transparent_window("my-app")
+-- o.transparent_window("my-app", "0.9 0.85") -- Custom active/inactive opacity.
