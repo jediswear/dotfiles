@@ -79,7 +79,7 @@ o.bind("SUPER + P", "Prepare work session", function()
   hl.dispatch(hl.dsp.exec_cmd("restart-makiman & omarchy-launch-browser; launch-obsidian; launch-telegram; launch-webstorm; omarchy-launch-terminal"))
 end)
 
-o.bind("SUPER + M", "Restart makiman", "restart-makiman")
+o.bind("SUPER + ALT + M", "Restart makiman", "restart-makiman")
 
 o.bind("SUPER + SHIFT + T", "Telegram", "launch-telegram")
 
