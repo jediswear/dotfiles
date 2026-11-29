@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#tile)"/>
+  <rect x="300" y="200" width="560" height="390" rx="48" fill="none" stroke="#14151e" stroke-width="40"/>
+  <rect x="164" y="380" width="560" height="390" rx="48" fill="#14151e"/>
+  <path d="M0 0L0 160L40 120L59.5 162L75.5 154L56 112L110 112Z" fill="#ffffff" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" transform="translate(444 575) scale(1.05) translate(-46 -84)"/>
+</svg>

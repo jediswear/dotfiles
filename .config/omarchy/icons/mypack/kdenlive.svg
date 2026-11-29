@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eef1f5"/></linearGradient></defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#tile)"/>
+  <g fill="#14151e"><rect x="437" y="309.5" width="40" height="29" rx="8"/><rect x="405" y="356.5" width="72" height="29" rx="8"/><rect x="321" y="403.5" width="156" height="29" rx="8"/><rect x="235" y="450.5" width="242" height="29" rx="8"/><rect x="178" y="497.5" width="299" height="29" rx="8"/><rect x="273" y="544.5" width="204" height="29" rx="8"/><rect x="356" y="591.5" width="121" height="29" rx="8"/><rect x="323" y="638.5" width="154" height="29" rx="8"/><rect x="403" y="685.5" width="74" height="29" rx="8"/></g>
+  <rect x="507" y="230" width="16" height="590" rx="8" fill="#f05a4a"/>
+  <path d="M469 214H561L515 284Z" fill="#f05a4a" stroke="#f05a4a" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M579 335Q579 309 601 322L831 490Q853 512 831 534L601 702Q579 715 579 689Z" fill="#14151e"/>
+</svg>
