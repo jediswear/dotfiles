@@ -24,7 +24,8 @@
   "permissions": {
     "deny": [
       "Read(//**/.env)",
-      "Read(~/.ssh/**)"
+      "Read(~/.ssh/**)",
+      "Read(~/.local/share/keyrings/**)"
     ]
   }
 }
