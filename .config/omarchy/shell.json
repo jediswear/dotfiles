@@ -112,6 +112,21 @@
     "omarchy.menu",
     "omarchy.lock"
   ],
+  "dock": {
+    "background": "auto",
+    "pinned": [
+      "folio",
+      "omarchy-browser",
+      "spotify",
+      "jetbrains-webstorm-887736e9-6d32-41cc-b507-4fc86f002086",
+      "omarchy-terminal",
+      "obsidian",
+      "org.telegram",
+      "btop",
+      "omarchy-agent"
+    ],
+    "visibility": "hidden"
+  },
   "idle": {
     "lock": 600,
     "screensaver": 300
