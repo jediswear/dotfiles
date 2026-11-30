@@ -81,7 +81,7 @@ end)
 
 o.bind("SUPER + ALT + M", "Restart makiman", "restart-makiman")
 
-o.bind("SUPER + SHIFT + T", "Telegram", "launch-telegram")
+o.bind("SUPER + ALT + T", "Telegram", "launch-telegram")
 
 hl.unbind("SUPER + SHIFT + O")
 o.bind("SUPER + SHIFT + O", "Obsidian", "launch-obsidian")
