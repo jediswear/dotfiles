@@ -17,8 +17,25 @@ Item {
   property var manifest: null
 
   readonly property var appLibrary: shell ? shell.appLibrary : null
-  readonly property var dockConfig: shell && shell.shellConfig && shell.shellConfig.dock ? shell.shellConfig.dock : ({})
-  readonly property var defaultDockConfig: shell && shell.defaultsConfig && shell.defaultsConfig.dock ? shell.defaultsConfig.dock : ({})
+  // A cloned plugin gets a scoped shell without shellConfig, so read the dock
+  // settings from shell.json (and Omarchy's defaults) directly.
+  function readDock(text) {
+    try { var c = JSON.parse(text || "{}"); return c && c.dock ? c.dock : ({}) } catch (e) { return ({}) }
+  }
+  readonly property var dockConfig: readDock(userShellJson.text())
+  readonly property var defaultDockConfig: readDock(defaultShellJson.text())
+
+  FileView {
+    id: userShellJson
+    path: Quickshell.env("HOME") + "/.config/omarchy/shell.json"
+    watchChanges: true
+    onFileChanged: reload()
+  }
+
+  FileView {
+    id: defaultShellJson
+    path: (Quickshell.env("OMARCHY_PATH") || "/usr/share/omarchy") + "/config/omarchy/shell.json"
+  }
   readonly property string position: DockModel.normalizePosition(dockConfig.position)
   readonly property bool vertical: DockModel.isVertical(position)
   readonly property string visibility: DockModel.normalizeVisibility(dockConfig.visibility, dockConfig.autohide)
