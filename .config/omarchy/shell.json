@@ -106,11 +106,13 @@
   },
   "cloneSourceRestores": [
     "custom.menu",
-    "custom.lock"
+    "custom.lock",
+    "custom.dock"
   ],
   "disabledPlugins": [
     "omarchy.menu",
-    "omarchy.lock"
+    "omarchy.lock",
+    "omarchy.dock"
   ],
   "dock": {
     "background": "auto",
@@ -137,6 +139,9 @@
     },
     {
       "id": "io.voxtype.settings"
+    },
+    {
+      "id": "custom.dock"
     }
   ],
   "version": 1
