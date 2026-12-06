@@ -77,7 +77,7 @@ PanelWindow {
   readonly property bool tucked: autohide && !(revealed || menuOpen || dragging || movingDock || holdOpen || insertIndex >= 0)
   readonly property bool contentShown: shown && !tucked
 
-  readonly property int gap: Style.spacing.xs
+  readonly property int gap: Style.spacing.md
   readonly property int iconSize: Math.round(36 * Style.fontScale)
   // Each slot includes the gap at the screen edge. These offsets keep the
   // icons and shelf inset when the extra space comes before them.
@@ -410,9 +410,9 @@ PanelWindow {
   // room looks tighter at the ends, where the icons' own shapes fall away.
   // Along a side it is as wide as the slots: icons are as wide as they get
   // more often than as tall, and a slim shelf pinches them.
-  Rectangle {
-    readonly property int inset: window.iconInset - Style.spacing.sm
-    readonly property int past: Style.spacing.xxs
+  BorderSurface {
+    readonly property int inset: window.iconInset - Style.spacing.lg
+    readonly property int past: Style.spacing.md
 
     id: shelf
 
@@ -438,7 +438,8 @@ PanelWindow {
 
     visible: on && window.present && body.tuck < window.slotSize + window.gap
     opacity: body.opacity
-    color: Util.alpha(Commons.Color.background, 0.35)
+    color: Commons.Color.menu.background
+    borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
     radius: Math.round(window.slotSize * 0.2)
     x: window.vertical ? body.x + window.leftInset : body.x - past
     y: window.vertical ? body.y - past : body.y + window.topInset + inset
