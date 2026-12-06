@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import Qt.labs.folderlistmodel
 import qs.Commons
 import "DockModel.js" as DockModel
 
@@ -30,6 +31,28 @@ Item {
     path: Quickshell.env("HOME") + "/.config/omarchy/shell.json"
     watchChanges: true
     onFileChanged: reload()
+  }
+
+  // Icons drawn by the selected icon pack, by name. A cloned plugin has no
+  // appLibrary to find them, so list the folder the pack writes to.
+  readonly property var packIcons: {
+    var map = ({})
+    for (var k = 0; k < packIconFolder.count; k++) {
+      var file = packIconFolder.get(k, "fileName")
+      var url = packIconFolder.get(k, "fileUrl") + "?r=" + packIconFolder.revision
+      map[file.replace(/\.[^.]+$/, "")] = url
+    }
+    return map
+  }
+
+  FolderListModel {
+    id: packIconFolder
+    property int revision: 0
+    folder: "file://" + (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share") + "/icons/hicolor/scalable/apps"
+    nameFilters: ["*.svg", "*.png"]
+    showDirs: false
+    onCountChanged: revision++
+    onStatusChanged: if (status === FolderListModel.Ready) revision++
   }
 
   FileView {
@@ -219,6 +242,11 @@ Item {
     var entry = entryFor(item)
     var candidates = DockModel.iconCandidates(entry ? entry.icon : "", item ? item.key : "")
     if (root.appLibrary) return root.appLibrary.iconSource(candidates)
+    // The icon pack draws into the user's hicolor/scalable/apps; prefer it.
+    var packed = root.packIcons
+    for (var j = 0; j < candidates.length; j++) {
+      if (packed[candidates[j]]) return packed[candidates[j]]
+    }
     for (var i = 0; i < candidates.length; i++) {
       var themed = Quickshell.iconPath(candidates[i], true)
       if (themed.length > 0) return themed
