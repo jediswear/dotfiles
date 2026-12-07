@@ -92,6 +92,9 @@ hl.layer_rule({ match = { namespace = "omarchy-menu" }, blur = true, ignore_alph
 -- The bar surface spans the screen; skip its transparent area when blurring.
 hl.layer_rule({ match = { namespace = "omarchy-bar" }, blur = true, ignore_alpha = 0.3 })
 
+-- Dock shelf: low ignore_alpha so the blur follows its anti-aliased rounded edges
+hl.layer_rule({ match = { namespace = "^omarchy-dock$" }, ignore_alpha = 0.6 })
+
 -- disable rounding for all windows
 o.window(".*", { rounding = 0 })
 
