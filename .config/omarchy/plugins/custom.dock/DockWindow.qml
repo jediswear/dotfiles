@@ -77,7 +77,7 @@ PanelWindow {
   readonly property bool tucked: autohide && !(revealed || menuOpen || dragging || movingDock || holdOpen || insertIndex >= 0)
   readonly property bool contentShown: shown && !tucked
 
-  readonly property int gap: Style.spacing.md
+  readonly property int gap: Style.spacing.md + Style.spacing.sm
   readonly property int iconSize: Math.round(36 * Style.fontScale)
   // Each slot includes the gap at the screen edge. These offsets keep the
   // icons and shelf inset when the extra space comes before them.
@@ -413,6 +413,8 @@ PanelWindow {
   BorderSurface {
     readonly property int inset: window.iconInset - Style.spacing.lg
     readonly property int past: Style.spacing.md
+    // Extra room on the screen-edge side, under the running dots.
+    readonly property int edge: Style.spacing.sm
 
     id: shelf
 
@@ -441,10 +443,10 @@ PanelWindow {
     color: Commons.Color.menu.background
     borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
     radius: Math.round(window.slotSize * 0.2)
-    x: window.vertical ? body.x + window.leftInset : body.x - past
-    y: window.vertical ? body.y - past : body.y + window.topInset + inset
-    width: window.vertical ? window.slotSize : body.width + past * 2
-    height: window.vertical ? body.height + past * 2 : window.slotSize - inset * 2
+    x: window.vertical ? body.x + window.leftInset - (window.position === "left" ? edge : 0) : body.x - past
+    y: window.vertical ? body.y - past : body.y + window.topInset + inset - (window.position === "top" ? edge : 0)
+    width: window.vertical ? window.slotSize + edge : body.width + past * 2
+    height: window.vertical ? body.height + past * 2 : window.slotSize - inset * 2 + edge
   }
 
   Item {
@@ -798,6 +800,30 @@ PanelWindow {
       transformOrigin: window.popOrigin
 
       Behavior on scale { NumberAnimation { duration: Style.duration(120); easing.type: Easing.OutCubic } }
+    }
+
+    // A dot on the screen-edge side of the icon marks an app with a window open.
+    Rectangle {
+      readonly property int size: Math.max(3, Style.spacing.sm)
+      readonly property real gapToIcon: Style.spacing.sm
+      readonly property real centered: window.iconInset + (window.iconSize - size) / 2
+
+      visible: !!appSlot.modelData && appSlot.modelData.windows.length > 0
+      width: size
+      height: size
+      radius: size / 2
+      color: Util.alpha(Commons.Color.menu.text, 0.7)
+      opacity: appSlot.lifted ? 0 : 1
+      x: window.leftInset + (window.position === "left" ? window.iconInset - gapToIcon - size
+        : window.position === "right" ? window.iconInset + window.iconSize + gapToIcon
+        : centered)
+      y: window.topInset + (window.position === "top" ? window.iconInset - gapToIcon - size
+        : window.vertical ? centered
+        : window.iconInset + window.iconSize + gapToIcon)
+      transform: Translate {
+        x: window.vertical ? 0 : appSlot.displayedShift
+        y: window.vertical ? appSlot.displayedShift : 0
+      }
     }
 
     // With animations off it holds still rather than spinning through
