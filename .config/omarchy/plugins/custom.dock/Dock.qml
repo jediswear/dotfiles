@@ -17,7 +17,11 @@ Item {
   property var shell: null
   property var manifest: null
 
-  readonly property var appLibrary: shell ? shell.appLibrary : null
+  // A cloned plugin gets a scoped shell without appLibrary (as the menu
+  // plugin does), so it makes its own to launch apps and find their icons.
+  readonly property var appLibrary: (shell && shell.appLibrary) || localAppLibrary
+  property var localAppLibrary: (shell && shell.appLibrary) ? null
+    : Qt.createComponent("file://" + (Quickshell.env("OMARCHY_PATH") || "/usr/share/omarchy") + "/shell/services/AppLibrary.qml").createObject(root)
   // A cloned plugin gets a scoped shell without shellConfig, so read the dock
   // settings from shell.json (and Omarchy's defaults) directly.
   function readDock(text) {

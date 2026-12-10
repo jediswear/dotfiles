@@ -94,12 +94,6 @@ PanelWindow {
   // It is as wide as the widest choice any of the submenus holds, so none is
   // clipped by the window, and the window does not resize as one opens.
   readonly property int submenuRoom: Math.max(Style.space(140), Math.ceil(submenu.widestOf(false))) + Style.spacing.sm * 2 + Style.normalBorderWidth * 2 + gap
-  // Icons pop away from the screen edge.
-  readonly property int popOrigin: position === "top" ? Item.Top
-    : position === "left" ? Item.Left
-    : position === "right" ? Item.Right
-    : Item.Bottom
-
   // The app being dragged along the dock, how far the pointer has taken it,
   // and the slot it would land in.
   property int dragIndex: -1
@@ -577,18 +571,38 @@ PanelWindow {
   }
 
   // The name of the hovered item, on the side away from the screen edge.
-  component DockToolTip: PanelToolTip {
+  // Drawn in the dock's own window rather than as a popup, so it never takes
+  // the click meant for the icon.
+  component DockToolTip: BorderSurface {
+    property string text
     readonly property real off: window.gap
 
-    delay: 0
-
     visible: !!parent && parent.hovered && !menu.visible && text !== ""
+    z: 10
+    color: Commons.Color.tooltip.background
+    borderSpec: Border.localOrSurfaceSpec("tooltip", "border", Commons.Color.tooltip.border, Commons.Color.tooltip.border, Style.normalBorderWidth)
+    radius: Style.cornerRadius
+    width: label.implicitWidth
+    height: label.implicitHeight
     x: window.position === "left" ? parent.width + off
-      : window.position === "right" ? -implicitWidth - off
-      : (parent.width - implicitWidth) / 2
+      : window.position === "right" ? -width - off
+      : (parent.width - width) / 2
     y: window.position === "top" ? parent.height + off
-      : window.vertical ? (parent.height - implicitHeight) / 2
-      : -implicitHeight - off
+      : window.vertical ? (parent.height - height) / 2
+      : -height - off
+
+    Text {
+      id: label
+      textFormat: Text.PlainText
+      text: parent.text
+      color: Commons.Color.tooltip.text
+      font.family: Style.font.family
+      font.pixelSize: Style.font.bodySmall
+      leftPadding: Border.left(parent.borderSpec) + Style.spacing.controlPaddingX
+      rightPadding: Border.right(parent.borderSpec) + Style.spacing.controlPaddingX
+      topPadding: Border.top(parent.borderSpec) + Style.spacing.controlPaddingY
+      bottomPadding: Border.bottom(parent.borderSpec) + Style.spacing.controlPaddingY
+    }
   }
 
   component AppSlot: Slot {
