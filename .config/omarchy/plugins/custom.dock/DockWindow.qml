@@ -81,7 +81,7 @@ PanelWindow {
   readonly property int iconSize: Math.round(36 * Style.fontScale)
   // Each slot includes the gap at the screen edge. These offsets keep the
   // icons and shelf inset when the extra space comes before them.
-  readonly property int iconInset: Style.spacing.md
+  readonly property int iconInset: Math.round(iconSize * 0.15)
   readonly property int slotSize: iconSize + iconInset * 2
   readonly property int leftInset: position === "left" ? gap : 0
   readonly property int topInset: position === "top" ? gap : 0
@@ -213,11 +213,10 @@ PanelWindow {
     if (window.autohide) hideTimer.restart()
   }
 
-  // The slot a point along the dock falls before, counting from the first app,
-  // which comes after the apps button.
+  // The slot a point along the dock falls before, counting from the first app.
   function slotIndexAt(point) {
     var along = window.vertical ? point.y : point.x
-    var first = window.slotSize
+    var first = 0
     var count = window.dock ? window.dock.itemModel.count : 0
     return Math.max(0, Math.min(count, Math.round((along - first) / window.slotSize)))
   }
@@ -412,9 +411,9 @@ PanelWindow {
   // more often than as tall, and a slim shelf pinches them.
   BorderSurface {
     readonly property int inset: window.iconInset - Style.spacing.lg
-    readonly property int past: Style.spacing.md
+    readonly property int past: Style.spacing.xxs
     // Extra room on the screen-edge side, under the running dots.
-    readonly property int edge: Style.spacing.sm
+    readonly property int edge: Style.spacing.xs
 
     id: shelf
 
@@ -442,7 +441,7 @@ PanelWindow {
     opacity: body.opacity
     color: Commons.Color.menu.background
     borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
-    radius: Math.round(window.slotSize * 0.2)
+    radius: 12
     x: window.vertical ? body.x + window.leftInset - (window.position === "left" ? edge : 0) : body.x - past
     y: window.vertical ? body.y - past : body.y + window.topInset + inset - (window.position === "top" ? edge : 0)
     width: window.vertical ? window.slotSize + edge : body.width + past * 2
@@ -545,9 +544,7 @@ PanelWindow {
     Grid {
       id: slots
       anchors.centerIn: parent
-      columns: window.vertical ? 1 : appRepeater.count + 1
-
-      AppsSlot {}
+      columns: window.vertical ? 1 : Math.max(1, appRepeater.count)
 
       Repeater {
         id: appRepeater
@@ -579,119 +576,19 @@ PanelWindow {
     }
   }
 
-  component AppsSlot: Slot {
-    id: appsSlot
+  // The name of the hovered item, on the side away from the screen edge.
+  component DockToolTip: PanelToolTip {
+    readonly property real off: window.gap
 
-    property real displayedShift: window.insertIndex >= 0 ? -window.slotSize / 2 : 0
-    property point pressPoint
-    property bool dragged: false
+    delay: 0
 
-    mouse.cursorShape: window.movingDock ? Qt.ClosedHandCursor : Qt.PointingHandCursor
-
-    // Where the pointer is on the screen, which the dock's edge is chosen by.
-    function screenPoint(event) {
-      var at = window.origin()
-      var point = appsSlot.mapToItem(window.contentItem, event.x, event.y)
-      return Qt.point(at.x + point.x, at.y + point.y)
-    }
-
-    // Only the left button drags; another pressed meanwhile is no part of it.
-    // A drag dropped away from the button is followed by no click to clear
-    // its mark, so any press outside a drag starts clean.
-    mouse.onPressed: function(event) {
-      if (!window.movingDock) appsSlot.dragged = false
-      if (event.button === Qt.LeftButton) appsSlot.pressPoint = Qt.point(event.x, event.y)
-    }
-
-    // Past a short way from where it was pressed, the press is a move of the
-    // whole dock rather than a click. From then on the dock dims and an
-    // outline shows the edge it would land on.
-    mouse.onPositionChanged: function(event) {
-      if (!(appsSlot.mouse.pressedButtons & Qt.LeftButton)) return
-      if (!window.movingDock) {
-        if (Math.hypot(event.x - appsSlot.pressPoint.x, event.y - appsSlot.pressPoint.y) < Style.space(6)) return
-        window.closeMenu()
-        appsSlot.dragged = true
-        window.movingDock = true
-      }
-      window.trackMove(appsSlot.screenPoint(event))
-    }
-
-    mouse.onReleased: function(event) {
-      if (!window.movingDock || event.button !== Qt.LeftButton) return
-      window.trackMove(appsSlot.screenPoint(event))
-      var edge = window.dock ? window.dock.moveEdge : ""
-      window.endMove()
-      if (edge && edge !== window.position) window.moveTo(edge)
-      else if (window.autohide) hideTimer.restart()
-    }
-
-    mouse.onCanceled: {
-      window.endMove()
-      if (window.autohide) hideTimer.restart()
-    }
-
-    Behavior on displayedShift {
-      enabled: window.animateShifts
-      NumberAnimation { duration: Style.duration(150); easing.type: Easing.Bezier; easing.bezierCurve: Style.easeOut }
-    }
-
-    transform: Translate {
-      x: window.vertical ? 0 : appsSlot.displayedShift
-      y: window.vertical ? appsSlot.displayedShift : 0
-    }
-
-    mouse.onClicked: function(event) {
-      // A drag ends in a release over the button, which is not a click on it.
-      if (appsSlot.dragged) {
-        appsSlot.dragged = false
-        return
-      }
-      if (event.button === Qt.RightButton) {
-        window.openSettingsMenu(appsSlot)
-        return
-      }
-      window.closeMenu()
-      if (window.dock) window.dock.openApps()
-    }
-
-    // A grid of app squares reads as "all apps" in any icon theme. Drawn
-    // rather than taken from a font, so its edges stay crisp on the
-    // transparent dock and it fills its slot like the app icons beside it.
-    Item {
-      x: window.leftInset + window.iconInset
-      y: window.topInset + window.iconInset
-      width: window.iconSize
-      height: window.iconSize
-      scale: appsSlot.hovered ? 1.15 : 1
-      transformOrigin: window.popOrigin
-
-      Behavior on scale { NumberAnimation { duration: Style.duration(120); easing.type: Easing.OutCubic } }
-
-      Grid {
-        // Snapped to device pixels, so a scaled display can use its half steps.
-        readonly property real square: Math.round(window.iconSize * 0.185 * Screen.devicePixelRatio) / Screen.devicePixelRatio
-        // A theme change fades it with the bar's palette.
-        property color tint: Commons.Color.bar.text
-
-        Behavior on tint { ColorAnimation { duration: Style.duration(250); easing.type: Easing.OutCubic } }
-
-        anchors.centerIn: parent
-        columns: 3
-        spacing: Math.round(window.iconSize * 0.09)
-
-        Repeater {
-          model: 9
-
-          delegate: Rectangle {
-            width: parent.square
-            height: parent.square
-            radius: Math.max(1, Math.round(parent.square * 0.2))
-            color: parent.tint
-          }
-        }
-      }
-    }
+    visible: !!parent && parent.hovered && !menu.visible && text !== ""
+    x: window.position === "left" ? parent.width + off
+      : window.position === "right" ? -implicitWidth - off
+      : (parent.width - implicitWidth) / 2
+    y: window.position === "top" ? parent.height + off
+      : window.vertical ? (parent.height - implicitHeight) / 2
+      : -implicitHeight - off
   }
 
   component AppSlot: Slot {
@@ -784,6 +681,11 @@ PanelWindow {
       else window.dock.activate(appSlot.modelData)
     }
 
+    DockToolTip {
+      readonly property var entry: window.dock && appSlot.modelData ? window.dock.entryFor(appSlot.modelData) : null
+      text: entry && entry.name ? entry.name : (appSlot.modelData ? appSlot.key : "")
+    }
+
     // Apps are drawn in full, running or not, and one that is starting pulses.
     AppIcon {
       x: window.leftInset + window.iconInset
@@ -796,10 +698,6 @@ PanelWindow {
         x: window.vertical ? 0 : appSlot.displayedShift
         y: window.vertical ? appSlot.displayedShift : 0
       }
-      scale: appSlot.lifted || appSlot.hovered ? 1.15 : 1
-      transformOrigin: window.popOrigin
-
-      Behavior on scale { NumberAnimation { duration: Style.duration(120); easing.type: Easing.OutCubic } }
     }
 
     // A dot on the screen-edge side of the icon marks an app with a window open.

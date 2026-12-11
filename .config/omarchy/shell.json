@@ -115,7 +115,7 @@
     "omarchy.dock"
   ],
   "dock": {
-    "background": "auto",
+    "background": "glassy",
     "pinned": [
       "folio",
       "omarchy-browser",
