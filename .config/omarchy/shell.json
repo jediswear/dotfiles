@@ -1,22 +1,49 @@
 {
   "bar": {
-    "centerAnchor": "omarchy.clock",
+    "background": "opaque",
     "layout": {
       "center": [
-        {
-          "id": "omarchy.indicators"
-        },
         {
           "format": "dddd dd MMM HH:mm",
           "formatAlt": "d MMMM 'W'ww yyyy",
           "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
-        },
+        }
+      ],
+      "centerBegin": [
         {
+          "id": "omar`chy.indicators"
+        }
+      ],
+      "centerEnd": [
+        {
+          "cities": [
+            {
+              "name": "Warsaw",
+              "zone": "Europe/Warsaw"
+            },
+            {
+              "name": "Kiev",
+              "zone": "Europe/Kiev"
+            },
+            {
+              "lat": 55.75204,
+              "lon": 37.61781,
+              "name": "Moscow",
+              "region": "RU",
+              "zone": "Europe/Moscow"
+            },
+            {
+              "name": "Tokyo",
+              "zone": "Asia/Tokyo"
+            },
+            {
+              "name": "New York",
+              "zone": "America/New_York"
+            }
+          ],
+          "hour24": true,
           "id": "omarchy.elsewhen"
-        },
-        {
-          "id": "omarchy.keyboard-layout"
         },
         {
           "id": "omarchy.weather"
@@ -30,7 +57,7 @@
           "id": "custom.menu"
         },
         {
-          "id": "omarchy.workspaces"
+          "id": "custom.workspaces"
         },
         {
           "id": "custom.apps"
@@ -39,6 +66,9 @@
       "right": [
         {
           "id": "omarchy.tray"
+        },
+        {
+          "id": "omarchy.keyboard-layout"
         },
         {
           "id": "omarchy.agents"
@@ -58,11 +88,23 @@
         {
           "id": "omarchy.power"
         }
+      ],
+      "tray": [
+        {
+          "id": "superwhisper.panel"
+        }
       ]
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
   },
+  "cloneSourceRestores": [
+    "custom.menu",
+    "custom.lock"
+  ],
+  "disabledPlugins": [
+    "omarchy.menu",
+    "omarchy.lock"
+  ],
   "idle": {
     "lock": 600,
     "screensaver": 300
@@ -72,13 +114,5 @@
       "id": "custom.lock"
     }
   ],
-  "version": 1,
-  "cloneSourceRestores": [
-    "custom.menu",
-    "custom.lock"
-  ],
-  "disabledPlugins": [
-    "omarchy.menu",
-    "omarchy.lock"
-  ]
+  "version": 1
 }
