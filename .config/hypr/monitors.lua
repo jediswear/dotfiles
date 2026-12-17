@@ -9,6 +9,8 @@ hl.env("GDK_SCALE", tostring(omarchy_gdk_scale))
 hl.monitor({ output = "HDMI-A-2", mode = "preferred", position = "auto", scale = "auto" })
 hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
 
+o.workspaces.reconcile = function() end
+
 hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1" })
 for workspace = 2, 6 do
   hl.workspace_rule({ workspace = tostring(workspace), monitor = "HDMI-A-2" })

@@ -40,6 +40,18 @@ o.bind("SUPER + SHIFT + UP", "Move window to up monitor", hl.dsp.window.move({ m
 o.bind("SUPER + SHIFT + DOWN", "Move window to down monitor", hl.dsp.window.move({ monitor = "-1" }))
 o.bind("CTRL + grave", "Next app instance", hl.dsp.window.cycle_next())
 
+-- Use global workspace numbers on every monitor instead of Omarchy's slots.
+for workspace = 1, 10 do
+  local key = "code:" .. tostring(workspace + 9)
+  local target = tostring(workspace)
+  o.rebind("SUPER + " .. key, "Switch to workspace " .. target,
+    hl.dsp.focus({ workspace = target }))
+  o.rebind("SUPER + SHIFT + " .. key, "Move window to workspace " .. target,
+    hl.dsp.window.move({ workspace = target, follow = true }))
+  o.rebind("SUPER + SHIFT + ALT + " .. key, "Move window silently to workspace " .. target,
+    hl.dsp.window.move({ workspace = target, follow = false }))
+end
+
 -- Replace default move window into group left/right
 hl.unbind("SUPER + ALT + RIGHT")
 hl.unbind("SUPER + ALT + LEFT")
